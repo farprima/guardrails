@@ -15,8 +15,16 @@ Only what a change adds is checked: an old comment kept, moved or next to an edi
 2. Global git hook (per machine): `core.hooksPath` points at `githooks/`, so every commit on the
    machine is checked, the agent's and his own. Each repo's own `.git/hooks` still run after it.
    A repo that sets its own `core.hooksPath` (husky) skips this layer.
-3. CI (per repo, his own repos only): `guard range <base>` on the PR's diff, as this repo's own
-   `ci.yml` does.
+3. CI (per repo, his own repos only): `guard range <base>` on the PR's diff, through the reusable
+   workflow `.github/workflows/guard.yml`. A repo opts in with `.github/workflows/guardrails.yml`:
+
+   ```yaml
+   name: guardrails
+   on: pull_request
+   jobs:
+     guard:
+       uses: farprima/guardrails/.github/workflows/guard.yml@main
+   ```
 
 Newus repos get layers 1 and 2 only: their code is the Newus devs', so their CI is not touched.
 

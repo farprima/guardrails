@@ -1,0 +1,15 @@
+name: guard
+on:
+  workflow_call:
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: farprima/guardrails
+          path: .guardrails
+      - run: .guardrails/bin/guard range "origin/${{ github.base_ref }}" HEAD
