@@ -1,4 +1,5 @@
 import argparse
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -71,6 +72,27 @@ def check_files(paths: list[str]) -> list[Violation]:
     return found
 
 
+def check_hook(payload: dict) -> list[Violation]:
+    if payload.get("tool_name") not in ("Write", "Edit", "MultiEdit"):
+        return []
+    response = payload.get("tool_response")
+    response = response if isinstance(response, dict) else {}
+    name = response.get("filePath") or (payload.get("tool_input") or {}).get("file_path")
+    if not name:
+        return []
+    path = Path(name).resolve()
+    try:
+        new = path.read_text()
+    except (OSError, UnicodeDecodeError):
+        new = response.get("content")
+    if not isinstance(new, str):
+        return []
+    old = response.get("originalFile") or ""
+    root = git_root(path.parent)
+    shown = str(path.relative_to(root)) if root and path.is_relative_to(root) else str(path)
+    return check(shown, old, new, skip_patterns(root))
+
+
 def report(found: list[Violation], stream) -> None:
     for violation in found:
         print(violation, file=stream)
@@ -87,10 +109,18 @@ def main(argv: list[str] | None = None) -> int:
     between.add_argument("base")
     between.add_argument("head", nargs="?", default="HEAD")
     between.add_argument("--repo", default=".")
+    commands.add_parser("hook")
     files = commands.add_parser("files")
     files.add_argument("paths", nargs="+")
     args = parser.parse_args(argv)
 
+    if args.command == "hook":
+        try:
+            found = check_hook(json.load(sys.stdin))
+        except (json.JSONDecodeError, AttributeError):
+            return 0
+        report(found, sys.stderr)
+        return 2 if found else 0
     if args.command == "files":
         found = check_files(args.paths)
     else:

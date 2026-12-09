@@ -1,0 +1,10 @@
+#!/bin/sh
+name=$(basename "$0")
+guardrails=$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)
+if [ "$name" = pre-commit ]; then
+  "$guardrails/bin/guard" staged || exit 1
+fi
+own="$(git rev-parse --git-common-dir)/hooks/$name"
+if [ -x "$own" ]; then
+  exec "$own" "$@"
+fi
