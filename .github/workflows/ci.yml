@@ -18,3 +18,5 @@ jobs:
       - run: ruff format --check .
       - run: git config --global user.email ci@example.com && git config --global user.name ci
       - run: pytest -q
+      - if: github.event_name == 'pull_request'
+        run: bin/guard range "origin/${{ github.base_ref }}" HEAD
