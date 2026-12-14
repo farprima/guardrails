@@ -23,6 +23,7 @@ DIRECTIVE = re.compile(
             r"\bgo:(build|generate|embed|linkname|noinline|nosplit)",
             r"^//\s*\+build\b",
             r"^//export\s",
+            r"^//\s*swift-tools-version:",
             r"\b(eslint|oxlint|biome|deno-lint|svelte|prettier)-(ignore|disable|enable)",
             r"@ts-(ignore|expect-error|nocheck|check)",
             r"\b(istanbul|c8|v8)\s+ignore",

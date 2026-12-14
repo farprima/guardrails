@@ -31,6 +31,7 @@ def test_new_comments_are_flagged():
         ("a.py", "#!/usr/bin/env python3\nimport os  # noqa: F401\n"),
         ("a.ts", "// @ts-expect-error\nconst u = 1\n"),
         ("a.go", "//go:build linux\npackage a\n"),
+        ("Package.swift", "// swift-tools-version: 5.9\nimport PackageDescription\n"),
         ("a.sh", "# shellcheck disable=SC2086\necho $a\n"),
         ("Dockerfile", "# syntax=docker/dockerfile:1\nFROM alpine\n"),
         ("notes.md", "# Heading\n<!-- not checked -->\n"),
