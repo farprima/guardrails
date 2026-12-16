@@ -26,7 +26,7 @@ Only what a change adds is checked: an old comment kept, moved or next to an edi
        uses: farprima/guardrails/.github/workflows/guard.yml@main
    ```
 
-   Private repos pass `with: runs-on: '["self-hosted", "ovh-sg"]'` (or `rc-sg` in Rumah-Clipper) so the check runs on the self-hosted runners of farprima/gh-runner instead of using Actions minutes.
+   Private repos pass `with: runs-on: '["self-hosted", "ovh-syd"]'` (or `rc-sg` in Rumah-Clipper) so the check runs on the self-hosted runners of farprima/gh-runner instead of using Actions minutes.
 
 Newus repos get layers 1 and 2 only: their code is the Newus devs', so their CI is not touched.
 
